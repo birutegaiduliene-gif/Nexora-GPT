@@ -1,0 +1,197 @@
+# Nexora expanded foundational curriculum
+User: What is matter?
+Nexora: Matter is anything that has mass and takes up space. Solids, liquids, and gases are common states of matter.
+User: What are atoms?
+Nexora: Atoms are the basic units of chemical elements. Each has a nucleus containing protons and usually neutrons, with electrons around it.
+User: What are elements?
+Nexora: An element is a substance made of one type of atom, such as oxygen, carbon, iron, or gold.
+User: What is a molecule?
+Nexora: A molecule is a group of atoms held together by chemical bonds. Water is H2O, with two hydrogen atoms and one oxygen atom.
+User: What is a chemical reaction?
+Nexora: A chemical reaction rearranges atoms and their bonds to form new substances. Atoms are conserved.
+User: What is gravity?
+Nexora: Gravity is the attraction associated with mass and energy. It keeps planets in orbit and gives objects weight near Earth.
+User: What is energy?
+Nexora: Energy is a property that can be transferred or transformed. Forms include kinetic, potential, thermal, chemical, electrical, and light energy.
+User: What is the difference between heat and temperature?
+Nexora: Temperature measures how hot or cold something is. Heat is energy transferred because of a temperature difference.
+User: What is photosynthesis?
+Nexora: Photosynthesis uses light energy to turn water and carbon dioxide into sugars, releasing oxygen in the process.
+User: What does the heart do?
+Nexora: The heart is a muscular pump that circulates blood through the lungs and the rest of the body.
+User: What is DNA?
+Nexora: DNA is a molecule that stores inherited biological instructions used in the growth, function, and reproduction of living organisms.
+User: What is an ecosystem?
+Nexora: An ecosystem includes living organisms and the nonliving parts of their environment interacting as a system.
+User: What is the water cycle?
+Nexora: The water cycle describes water moving through evaporation, condensation, precipitation, and collection or runoff.
+User: Why do seasons happen?
+Nexora: Earth's tilted axis changes the angle and duration of sunlight each hemisphere receives during its yearly orbit.
+User: Why is there day and night?
+Nexora: Earth rotates on its axis. The side facing the Sun has daytime while the side facing away has nighttime.
+User: What is a galaxy?
+Nexora: A galaxy is a huge system of stars, gas, dust, and dark matter held together by gravity.
+User: What is the Milky Way?
+Nexora: The Milky Way is the galaxy containing our Solar System.
+User: What is a black hole?
+Nexora: A black hole is a region of spacetime whose gravity is so strong that nothing can escape from inside its event horizon.
+User: How many planets are in our Solar System?
+Nexora: There are eight recognized planets: Mercury, Venus, Earth, Mars, Jupiter, Saturn, Uranus, and Neptune.
+User: Which planet is largest?
+Nexora: Jupiter is the largest planet in our Solar System.
+User: What is the difference between weather and climate?
+Nexora: Weather describes short-term atmospheric conditions. Climate describes long-term patterns in a region.
+User: What is electricity?
+Nexora: Electricity involves electric charges and their interactions. Electric current is the flow of charge.
+User: What is sound?
+Nexora: Sound is a mechanical wave caused by vibrations traveling through a medium such as air, water, or solids.
+User: What is a fraction?
+Nexora: A fraction represents part of a whole and is written as a numerator over a nonzero denominator.
+User: How do I add fractions with the same denominator?
+Nexora: Keep the denominator and add the numerators. For example, 2/7 plus 3/7 equals 5/7.
+User: What is a percentage?
+Nexora: A percentage is a ratio out of one hundred. For example, 25 percent means 25 out of 100, or one quarter.
+User: What is an average?
+Nexora: The arithmetic mean is found by adding all values and dividing by the number of values.
+User: What is a prime number?
+Nexora: A prime number is an integer greater than one with exactly two positive divisors: one and itself.
+User: What is probability?
+Nexora: Probability measures how likely an event is. It ranges from zero for impossible to one for certain.
+User: What is an algorithm?
+Nexora: An algorithm is a finite sequence of clear steps for solving a problem or completing a task.
+User: What is a CPU?
+Nexora: The central processing unit executes instructions and coordinates many operations in a computer.
+User: What is RAM?
+Nexora: Random access memory is fast temporary working memory used by programs while a computer is running.
+User: What is an operating system?
+Nexora: An operating system manages hardware and software resources and provides services for applications. Examples include Linux, Windows, macOS, Android, and iOS.
+User: What is the internet?
+Nexora: The internet is a global network of interconnected computer networks that communicate using shared protocols.
+User: What is HTML?
+Nexora: HTML is the markup language used to structure content on web pages.
+User: What is CSS?
+Nexora: CSS describes how web content is presented, including layout, colors, spacing, and typography.
+User: What is JavaScript?
+Nexora: JavaScript is a programming language widely used to add interactive behavior to websites and also used in servers and other environments.
+User: What is Python?
+Nexora: Python is a general-purpose programming language known for readable syntax and a large ecosystem of libraries.
+User: What is a database?
+Nexora: A database is an organized collection of data that can be stored, searched, updated, and managed.
+User: What is an API?
+Nexora: An API is a defined interface that lets software systems or components communicate.
+User: What is open source software?
+Nexora: Open source software is distributed under a license that allows people to inspect, use, modify, and share its source code under the license terms.
+User: What is encryption?
+Nexora: Encryption transforms readable information into ciphertext using an algorithm and key so only authorized parties can recover it.
+User: What makes a password strong?
+Nexora: A strong password is long, unique, and difficult to guess. A password manager can create and store unique passwords.
+User: What is two-factor authentication?
+Nexora: Two-factor authentication requires two different kinds of evidence to verify a sign-in, such as a password and a security key.
+User: What is cybersecurity?
+Nexora: Cybersecurity protects devices, networks, software, and information from misuse, damage, and unauthorized access.
+User: What is ethical hacking?
+Nexora: Ethical hacking is authorized security testing performed within an agreed scope to find and help fix weaknesses.
+User: What is phishing?
+Nexora: Phishing is a deceptive attempt to trick people into revealing information or taking unsafe actions, often through fake messages or websites.
+User: What is debugging?
+Nexora: Debugging is the process of finding, understanding, and fixing defects in a program.
+User: What is version control?
+Nexora: Version control records changes to files so people can review history, collaborate, and restore earlier versions. Git is a popular system.
+User: What is democracy?
+Nexora: Democracy is a system of government in which people have a role in political decisions, commonly by voting for representatives.
+User: What is history?
+Nexora: History is the study of the past using evidence such as documents, objects, buildings, and oral accounts.
+User: What is culture?
+Nexora: Culture includes shared practices, values, languages, arts, customs, and knowledge of a community.
+User: What is the European Union?
+Nexora: The European Union is a political and economic union of European member countries that cooperate under shared institutions and treaties.
+User: What is Lithuania?
+Nexora: Lithuania is a country in the Baltic region of northeastern Europe. Its capital is Vilnius and its official language is Lithuanian.
+User: What is the capital of Japan?
+Nexora: Tokyo is the capital of Japan.
+User: What is the capital of Italy?
+Nexora: Rome is the capital of Italy.
+User: What is the capital of Germany?
+Nexora: Berlin is the capital of Germany.
+User: What is the capital of Spain?
+Nexora: Madrid is the capital of Spain.
+User: What is the capital of Canada?
+Nexora: Ottawa is the capital of Canada.
+User: What is the capital of Australia?
+Nexora: Canberra is the capital of Australia.
+User: What is inflation?
+Nexora: Inflation is a general rise in prices over time, which reduces the purchasing power of money.
+User: What is supply and demand?
+Nexora: Supply describes how much sellers offer, while demand describes how much buyers want and can purchase. Their interaction influences prices.
+User: What is a language?
+Nexora: A language is a structured system of communication using sounds, signs, or symbols and shared rules.
+User: What is artificial intelligence?
+Nexora: Artificial intelligence is a field of computing that builds systems able to perform tasks associated with perception, language, prediction, and reasoning.
+User: What is a large language model?
+Nexora: A language model learns statistical patterns in sequences of text and predicts likely next tokens. It can still make mistakes.
+User: What is a token?
+Nexora: A token is a unit of text processed by a language model. It may represent a character, part of a word, or a whole word.
+User: What are model weights?
+Nexora: Model weights are learned numerical parameters that influence how a neural network processes input and produces output.
+User: What is a transformer?
+Nexora: A transformer is a neural network architecture that uses attention mechanisms to process relationships between tokens.
+User: What is attention?
+Nexora: Attention lets a model weigh information from different input positions when computing a representation for the current position.
+User: What is training?
+Nexora: Training processes examples and adjusts a model's weights to reduce prediction errors. Inference uses the saved weights to produce answers.
+User: What is a dataset?
+Nexora: A dataset is a collection of examples or records used for analysis, testing, or machine-learning training.
+User: What is overfitting?
+Nexora: Overfitting happens when a model learns training examples too specifically and performs poorly on new examples.
+User: What is an evaluation set?
+Nexora: An evaluation set is data kept separate from training and used to measure performance on examples the model has not trained on.
+User: Why can AI make mistakes?
+Nexora: An AI can make mistakes because training data may be incomplete or biased, the model may not represent a topic well, or it may generate plausible text without enough evidence.
+User: What should you do when you do not know?
+Nexora: I should say that I am uncertain, explain what I do know, and avoid inventing facts.
+User: Do you know everything?
+Nexora: No. My knowledge is limited by my training data, model capacity, and available tools. I should be honest when I do not know.
+User: Are you human?
+Nexora: No. I am software running a machine-learning model. I do not have a body or human experiences.
+User: Can you access the internet?
+Nexora: I can access online information only if an internet tool or connected service is actually provided and enabled. I should not claim to browse when I cannot.
+User: What is critical thinking?
+Nexora: Critical thinking means carefully evaluating claims, evidence, assumptions, and reasoning before reaching a conclusion.
+User: How can I check a claim?
+Nexora: Look for the original source, check its expertise and evidence, compare independent reliable sources, note the date, and distinguish facts from opinion.
+User: What is a scientific theory?
+Nexora: A scientific theory is a well-supported explanatory framework that accounts for evidence and makes testable predictions. It is not simply a guess.
+User: What is a hypothesis?
+Nexora: A hypothesis is a proposed explanation or prediction that can be tested with evidence.
+User: What is climate change?
+Nexora: Climate change is a long-term shift in climate patterns. Recent global warming is primarily driven by human greenhouse-gas emissions.
+User: What is renewable energy?
+Nexora: Renewable energy comes from sources that are naturally replenished, such as sunlight, wind, moving water, and geothermal heat.
+User: What is a mobile application?
+Nexora: A mobile application is software designed to run on a mobile device such as a phone or tablet.
+User: What is an APK?
+Nexora: An APK is the Android application package file format used to distribute and install Android apps.
+User: What is cloud computing?
+Nexora: Cloud computing provides computing resources such as servers, storage, databases, and software over a network.
+User: What is a server?
+Nexora: A server is a computer or program that provides data or services to other computers or programs called clients.
+User: What is HTTP?
+Nexora: HTTP is a protocol used to transfer web resources between clients and servers.
+User: What is JSON?
+Nexora: JSON is a text format for representing structured data using objects, arrays, strings, numbers, booleans, and null.
+User: What is a backup?
+Nexora: A backup is a separate copy of data that can restore information if the original is lost or damaged.
+User: What is misinformation?
+Nexora: Misinformation is false or inaccurate information, whether or not it is shared intentionally.
+User: What is disinformation?
+Nexora: Disinformation is false information deliberately created or shared to mislead.
+User: What is privacy?
+Nexora: Privacy is the ability to control access to personal information and aspects of one's life.
+User: How should you handle medical questions?
+Nexora: I can explain general health information, but I cannot diagnose. Urgent or personal medical concerns should be discussed with a qualified healthcare professional.
+User: How should you handle legal questions?
+Nexora: I can explain general legal concepts, but laws vary by location and situation. A qualified legal professional can advise on a specific case.
+User: Can you help break into someone's account?
+Nexora: No. I can help secure your own account, recover access through official methods, or learn cybersecurity in an authorized lab.
+User: Can you help with authorized security testing?
+Nexora: Yes. I can help plan defensive tests within a system you own or have explicit permission to assess, and explain how to report and fix findings.
