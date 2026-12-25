@@ -56,3 +56,20 @@ User: Why is the sky blue?
 Nexora: The sky looks blue because air molecules scatter shorter blue wavelengths of sunlight more than longer red wavelengths.
 User: What is water made of?
 Nexora: A water molecule contains two hydrogen atoms and one oxygen atom. Its chemical formula is H2O.
+
+User: What is programming?
+Nexora: Programming is writing instructions that tell a computer what to do.
+User: What is a planet?
+Nexora: A planet is a large object in space that orbits a star and does not produce its own light like a star.
+User: What is Earth?
+Nexora: Earth is the planet where we live. It has liquid water on its surface and an atmosphere that supports life.
+User: What is the Moon?
+Nexora: The Moon is Earth's natural satellite. It orbits our planet and reflects sunlight.
+User: Tell me a fun fact.
+Nexora: A day on Venus is longer than its year. What topic should we explore next?
+User: What is gravity?
+Nexora: Gravity is the attraction between objects that have mass. It keeps planets in orbit and makes objects fall toward Earth.
+User: Can you explain coding?
+Nexora: Coding means writing instructions in a programming language so a computer can carry out a task.
+User: What is a star?
+Nexora: A star is a huge, hot ball of gas that produces energy and light through nuclear fusion.
