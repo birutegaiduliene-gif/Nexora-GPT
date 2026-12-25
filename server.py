@@ -1,11 +1,15 @@
-"""Nexora-GPT API. Uses only this repository's model; no external model APIs."""
+"""Nexora-GPT API. Own model only; research and specialist tools are separate."""
 import os, re, torch
 from fastapi import FastAPI, HTTPException
 from fastapi.responses import FileResponse
 from pydantic import BaseModel, Field
 from model import NexoraGPT, NexoraConfig
+from nexora_tools.web_research import google_search, read_public_page
+from nexora_tools.code_lab import inspect_python
+from nexora_tools.mesh_engine import make_cube, validate_mesh
+from nexora_tools.knowledge_store import save_candidate
 
-app=FastAPI(title="Nexora-GPT",version="0.2.0")
+app=FastAPI(title="Nexora-GPT",version="0.3.0")
 device="cuda" if torch.cuda.is_available() else "cpu"
 model=None
 checkpoint=os.getenv("NEXORA_CHECKPOINT","checkpoints/nexora.pt")
@@ -13,15 +17,32 @@ checkpoint=os.getenv("NEXORA_CHECKPOINT","checkpoints/nexora.pt")
 class ChatRequest(BaseModel):
     message:str=Field(min_length=1,max_length=4000)
     max_new_tokens:int=Field(default=160,ge=1,le=400)
+class BrowseRequest(BaseModel):
+    query:str=Field(min_length=2,max_length=500)
+    read_pages:bool=True
+    limit:int=Field(default=5,ge=1,le=10)
+class CodeRequest(BaseModel):
+    source:str=Field(min_length=1,max_length=50000)
+class CubeRequest(BaseModel):
+    size:float=Field(default=1.0,ge=0.01,le=1000)
+class KnowledgeRequest(BaseModel):
+    question:str=Field(min_length=1,max_length=1000)
+    title:str=Field(min_length=1,max_length=300)
+    url:str=Field(min_length=8,max_length=2000)
+    excerpt:str=Field(min_length=1,max_length=6000)
+    consent:bool=False
+class MeshValidationRequest(BaseModel):
+    vertices:list
+    faces:list
 
 def starter_reply(message):
     q=message.strip().lower()
-    if re.search(r"\b(hello|hi|hey|hiya)\b",q): return "Hello! I'm Nexora-GPT. It's great to meet you. What would you like to talk about?"
+    if re.search(r"\\b(hello|hi|hey|hiya)\\b",q): return "Hello! I'm Nexora-GPT. It's great to meet you. What would you like to talk about?"
     if "your name" in q or "who are you" in q: return "I'm Nexora-GPT, an independent AI project being built with its own model."
     if "how are you" in q: return "I'm doing well and ready to chat. How are you?"
     if "what can you do" in q: return "I can chat, explain basic concepts, help brainstorm, and answer questions covered by my starter knowledge."
     if "thank" in q: return "You're welcome! What else would you like to know?"
-    if re.search(r"\b(bye|goodbye)\b",q): return "Goodbye! Come back whenever you'd like to chat."
+    if re.search(r"\\b(bye|goodbye)\\b",q): return "Goodbye! Come back whenever you'd like to chat."
     if "joke" in q: return "Why did the computer go to the doctor? It had a virus! Want to hear another?"
     if "2 plus 2" in q or "2+2" in q: return "2 plus 2 equals 4."
     if "capital of france" in q: return "The capital of France is Paris."
@@ -50,17 +71,60 @@ def load_model():
 
 @app.get("/api/status")
 def status():
-    return {"name":"Nexora-GPT","model_loaded":model is not None,"starter_mode":model is None,"inference_provider":"local_nexora_model"}
+    return {"name":"Nexora-GPT","model_loaded":model is not None,"starter_mode":model is None,
+            "inference_provider":"local_nexora_model",
+            "capabilities":{"web_research":bool(os.getenv("GOOGLE_CSE_API_KEY") and os.getenv("GOOGLE_CSE_ID")),
+                            "code_inspection":True,"procedural_mesh_engine":True,
+                            "research_learning":"opt-in review queue; no automatic model training"}}
+
+@app.post("/api/browse")
+def browse(req:BrowseRequest):
+    try:
+        results=google_search(req.query,req.limit)
+    except RuntimeError as exc:
+        raise HTTPException(status_code=503,detail=str(exc))
+    except Exception as exc:
+        raise HTTPException(status_code=502,detail="Google search failed: "+str(exc)[:300])
+    pages=[]
+    if req.read_pages:
+        for item in results[:3]:
+            try:
+                pages.append(read_public_page(item["url"]))
+            except Exception as exc:
+                pages.append({"title":item["title"],"url":item["url"],"error":str(exc)[:200],"text":item["snippet"]})
+    return {"query":req.query,"provider":"Google Programmable Search","results":results,"pages":pages,
+            "note":"Research excerpts are not automatically treated as verified facts or model training data."}
+
+@app.post("/api/code/inspect")
+def code_inspect(req:CodeRequest):
+    try: return inspect_python(req.source)
+    except ValueError as exc: raise HTTPException(status_code=400,detail=str(exc))
+
+@app.post("/api/mesh/cube")
+def mesh_cube(req:CubeRequest):
+    return make_cube(req.size)
+
+@app.post("/api/mesh/validate")
+def mesh_validate(req:MeshValidationRequest):
+    try: return validate_mesh(req.vertices,req.faces)
+    except ValueError as exc: raise HTTPException(status_code=400,detail=str(exc))
+
+@app.post("/api/knowledge/candidate")
+def knowledge_candidate(req:KnowledgeRequest):
+    try:
+        return save_candidate(req.question,req.title,req.url,req.excerpt,req.consent)
+    except PermissionError as exc: raise HTTPException(status_code=403,detail=str(exc))
+    except ValueError as exc: raise HTTPException(status_code=400,detail=str(exc))
 
 @app.post("/api/chat")
 def chat(req:ChatRequest):
     if model is None:
         return {"answer":starter_reply(req.message),"model":"Nexora-GPT","mode":"starter"}
-    prompt=("User: "+req.message+"\nNexora:").encode("utf-8")
+    prompt=("User: "+req.message+"\\nNexora:").encode("utf-8")
     idx=torch.tensor([[256,*prompt]],device=device)
     with torch.no_grad(): out=model.generate(idx,req.max_new_tokens)
     generated=out[0,idx.shape[1]:].tolist()
-    answer=bytes(t for t in generated if 0<=t<=255).decode("utf-8",errors="replace").split("\nUser:")[0].strip()
+    answer=bytes(t for t in generated if 0<=t<=255).decode("utf-8",errors="replace").split("\\nUser:")[0].strip()
     return {"answer":answer or starter_reply(req.message),"model":"Nexora-GPT","mode":"trained"}
 
 @app.get("/")
