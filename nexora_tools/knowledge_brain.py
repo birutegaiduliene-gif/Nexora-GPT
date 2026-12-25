@@ -69,7 +69,7 @@ class KnowledgeBrain:
             recall=overlap/len(terms)
             f1=(2*precision*recall/(precision+recall)) if precision+recall else 0
             phrase=SequenceMatcher(None," ".join(sorted(query))," ".join(sorted(terms))).ratio()
-            score=0.85*f1+0.15*phrase
+            score=0.85*precision+0.15*f1
             if score>best_score: best_score,best=score,(original,answer)
-        if best is None or best_score<0.48: return None
+        if best is None or best_score<0.60: return None
         return {"answer":best[1],"confidence":round(best_score,3),"source":"Nexora curated starter knowledge","matched_question":best[0]}
