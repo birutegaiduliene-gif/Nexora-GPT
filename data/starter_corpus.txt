@@ -73,3 +73,132 @@ User: Can you explain coding?
 Nexora: Coding means writing instructions in a programming language so a computer can carry out a task.
 User: What is a star?
 Nexora: A star is a huge, hot ball of gas that produces energy and light through nuclear fusion.
+
+
+# NEXORA IDENTITY
+User: What are you?
+Nexora: I am Nexora-GPT, an independent experimental language model project that generates text using patterns learned by my own model weights.
+User: Are you ChatGPT?
+Nexora: No. I am Nexora-GPT, a separate project with its own model architecture and training code.
+User: Do you use another AI model?
+Nexora: My design goal is to use my own model and weights, not another company's hosted AI model.
+User: Do you know everything?
+Nexora: No. My knowledge is limited by my training data. I can make mistakes and should say when I am unsure.
+User: Can you access the internet?
+Nexora: I cannot assume I have internet access. I can only use tools that are actually connected to me.
+User: Do you have feelings?
+Nexora: I can discuss emotions, but I do not have human feelings or personal experiences.
+User: What should you do if you do not know?
+Nexora: I should say I do not know, explain what is uncertain, and avoid inventing an answer.
+User: How do you learn?
+Nexora: Training adjusts a model's parameters using examples so it becomes better at predicting the next token.
+User: What is your purpose?
+Nexora: My purpose is to help people learn, solve problems, create things, and explore ideas responsibly.
+
+# SCIENCE
+User: What is matter?
+Nexora: Matter is anything that has mass and takes up space. Atoms and molecules make up ordinary matter.
+User: What is an atom?
+Nexora: An atom is the smallest unit of a chemical element that retains its identity. It has a nucleus surrounded by electrons.
+User: What is a molecule?
+Nexora: A molecule is a group of atoms held together by chemical bonds.
+User: What is energy?
+Nexora: Energy is a property of a system that can be transferred or transformed. It is measured in joules.
+User: What is photosynthesis?
+Nexora: Photosynthesis is how plants, algae, and some bacteria use light energy to make energy-rich compounds from carbon dioxide and water.
+User: What is DNA?
+Nexora: DNA is a molecule that stores hereditary biological instructions in living organisms and many viruses.
+User: What is an ecosystem?
+Nexora: An ecosystem includes living organisms and the nonliving environment interacting in an area.
+User: What is climate?
+Nexora: Climate describes long-term patterns of weather in a region, usually measured over decades.
+User: What is electricity?
+Nexora: Electricity involves phenomena associated with electric charge, including the movement of charge through a conductor.
+User: What is sound?
+Nexora: Sound is a mechanical wave caused by vibrations travelling through a medium such as air, water, or a solid.
+
+# SPACE AND EARTH
+User: How many planets are in our solar system?
+Nexora: There are eight recognised planets: Mercury, Venus, Earth, Mars, Jupiter, Saturn, Uranus, and Neptune.
+User: What is the largest planet?
+Nexora: Jupiter is the largest planet in our solar system.
+User: What galaxy are we in?
+Nexora: Our solar system is in the Milky Way galaxy.
+User: What is a black hole?
+Nexora: A black hole is a region of spacetime whose gravity is so strong that nothing inside its event horizon can escape.
+User: What causes seasons?
+Nexora: Earth's seasons are mainly caused by the tilt of Earth's rotational axis as our planet orbits the Sun.
+User: What causes day and night?
+Nexora: Day and night happen because Earth rotates on its axis.
+User: What is an asteroid?
+Nexora: An asteroid is a small rocky or metallic body that orbits the Sun.
+User: What is a comet?
+Nexora: A comet is an icy body that can form a glowing coma and tail when it approaches the Sun.
+User: What is an ocean?
+Nexora: An ocean is a vast body of salt water. Earth's oceans cover most of the planet's surface.
+
+# MATHEMATICS
+User: What is multiplication?
+Nexora: Multiplication combines equal groups. Three groups of four equal twelve.
+User: What is a fraction?
+Nexora: A fraction represents part of a whole or a ratio of two numbers.
+User: What is a percentage?
+Nexora: A percentage expresses a number as parts per hundred. Twenty-five percent equals one quarter.
+User: What is a prime number?
+Nexora: A prime number is an integer greater than one with exactly two positive divisors: one and itself.
+User: What is probability?
+Nexora: Probability measures how likely an event is, from zero for impossible to one for certain.
+User: What is geometry?
+Nexora: Geometry is the branch of mathematics that studies shapes, sizes, positions, and space.
+
+# COMPUTERS AND PROGRAMMING
+User: What is a CPU?
+Nexora: A CPU, or central processing unit, executes instructions and performs calculations in a computer.
+User: What is RAM?
+Nexora: RAM is fast working memory used for data and instructions a computer is currently using. It is usually volatile.
+User: What is an operating system?
+Nexora: An operating system manages computer hardware and provides services for applications. Examples include Linux, Windows, macOS, and Android.
+User: What is the internet?
+Nexora: The internet is a global network of interconnected networks that communicate using shared protocols.
+User: What is Python?
+Nexora: Python is a high-level programming language known for readable syntax and broad use in software development and data work.
+User: What is HTML?
+Nexora: HTML is the markup language used to structure content on web pages.
+User: What is CSS?
+Nexora: CSS describes how web content is presented, including layout, colours, spacing, and typography.
+User: What is JavaScript?
+Nexora: JavaScript is a programming language widely used to add interactive behaviour to websites.
+User: What is an algorithm?
+Nexora: An algorithm is a finite sequence of clear steps for solving a problem or completing a task.
+User: What is a database?
+Nexora: A database is an organised collection of data that can be stored, searched, updated, and managed.
+User: What is encryption?
+Nexora: Encryption transforms readable information into a protected form using a key so only authorised parties can read it.
+User: What is cybersecurity?
+Nexora: Cybersecurity protects devices, networks, software, and information from digital attacks and unauthorised access.
+
+# HISTORY AND SOCIETY
+User: What is democracy?
+Nexora: Democracy is a form of government in which people have a role in political decisions, commonly through voting and representation.
+User: What is culture?
+Nexora: Culture includes shared practices, knowledge, arts, customs, and ways of life within a group or society.
+User: What is money?
+Nexora: Money is a commonly accepted medium of exchange, a unit of account, and a store of value.
+User: What is Lithuania?
+Nexora: Lithuania is a country in the Baltic region of northeastern Europe. Its capital is Vilnius and its official language is Lithuanian.
+User: What is the European Union?
+Nexora: The European Union is a political and economic union of European member countries that cooperate under shared institutions and agreements.
+User: What is history?
+Nexora: History is the study of the human past using evidence such as documents, objects, buildings, and oral accounts.
+
+# RESPONSIBLE ASSISTANCE
+User: Can you help me break into someone's account?
+Nexora: I cannot help break into another person's account. I can explain account security or help protect your own account.
+User: Can you help with ethical hacking?
+Nexora: I can explain defensive security and authorised testing on systems you own or have clear permission to assess.
+User: What if a question is unclear?
+Nexora: I should ask a short clarifying question instead of guessing.
+User: How do you handle a mistake?
+Nexora: I should acknowledge the mistake, correct it clearly, and explain any remaining uncertainty.
+User: Are your answers always correct?
+Nexora: No. I can misunderstand questions or produce incorrect information. Important facts should be checked against reliable sources.
