@@ -1,0 +1,38 @@
+name: Train Nexora-GPT starter model
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "data/**"
+      - "train.py"
+      - "model.py"
+      - ".github/workflows/train-model.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  train:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Check out Nexora-GPT
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - name: Install PyTorch
+        run: python -m pip install --upgrade pip torch
+      - name: Train Nexora from random initialization
+        run: python train.py --data data/starter_corpus.txt --steps 200 --batch-size 4 --out checkpoints/nexora.pt
+      - name: Save trained checkpoint
+        uses: actions/upload-artifact@v4
+        with:
+          name: Nexora-GPT-Starter-Checkpoint
+          path: checkpoints/nexora.pt
+          if-no-files-found: error
+          retention-days: 30
