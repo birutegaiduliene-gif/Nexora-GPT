@@ -7,6 +7,7 @@ from nexora_tools.web_research import google_search, read_public_page
 from nexora_tools.code_lab import inspect_python
 from nexora_tools.mesh_engine import make_cube, validate_mesh
 from nexora_tools.knowledge_store import save_candidate
+from nexora_tools.knowledge_brain import KnowledgeBrain
 
 try:
     import torch
@@ -19,6 +20,7 @@ app=FastAPI(title="Nexora-GPT",version="0.4.0")
 app.add_middleware(CORSMiddleware,allow_origins=["*"],allow_methods=["*"],allow_headers=["*"])
 device="cuda" if torch is not None and torch.cuda.is_available() else "cpu"
 model=None
+brain=KnowledgeBrain(os.getenv('NEXORA_CORPUS','data/starter_corpus.txt'))
 checkpoint=os.getenv("NEXORA_CHECKPOINT","checkpoints/nexora.pt")
 
 class ChatRequest(BaseModel):
@@ -84,7 +86,7 @@ def healthz(): return {"ok":True,"service":"Nexora-GPT"}
 
 @app.get("/api/status")
 def status():
-    return {"name":"Nexora-GPT","model_loaded":model is not None,"starter_mode":model is None,
+    return {"name":"Nexora-GPT","model_loaded":model is not None,"starter_mode":model is None,"knowledge_entries":len(brain.pairs),"brain":"retrieval-first",
             "inference_provider":"local_nexora_model",
             "capabilities":{"web_research":bool(os.getenv("GOOGLE_CSE_API_KEY") and os.getenv("GOOGLE_CSE_ID")),
                             "code_inspection":True,"procedural_mesh_engine":True,
@@ -120,12 +122,16 @@ def knowledge_candidate(req:KnowledgeRequest):
     except ValueError as exc: raise HTTPException(status_code=400,detail=str(exc))
 @app.post("/api/chat")
 def chat(req:ChatRequest):
-    if model is None: return {"answer":starter_reply(req.message),"model":"Nexora-GPT","mode":"starter"}
+    known=brain.answer(req.message)
+    if known is not None:
+        return {"answer":known["answer"],"model":"Nexora-GPT","mode":"knowledge","confidence":known["confidence"],"source":known["source"],"matched_question":known["matched_question"]}
+    if model is None:
+        return {"answer":"I don't have a reliable answer for that yet. Try rephrasing it, or use Browse so I can look for sources. I won't make up an answer.","model":"Nexora-GPT","mode":"unknown","confidence":0.0}
     prompt=("User: "+req.message+"\nNexora:").encode("utf-8")
     idx=torch.tensor([[256,*prompt]],device=device)
     with torch.no_grad(): out=model.generate(idx,req.max_new_tokens)
     generated=out[0,idx.shape[1]:].tolist()
     answer=bytes(t for t in generated if 0<=t<=255).decode("utf-8",errors="replace").split("\nUser:")[0].strip()
-    return {"answer":answer or starter_reply(req.message),"model":"Nexora-GPT","mode":"trained"}
+    return {"answer":answer or "I could not produce a reliable answer. Please try rephrasing or check sources.","model":"Nexora-GPT","mode":"trained","confidence":None}
 @app.get("/")
 def home(): return {"service":"Nexora-GPT API","health":"/healthz","status":"/api/status"}
