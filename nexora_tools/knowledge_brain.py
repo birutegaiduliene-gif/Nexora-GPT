@@ -15,7 +15,7 @@ STOP = {
 }
 _WORD = re.compile(r"[a-z0-9]+", re.I)
 ALIASES = {
-    "coding": "programming", "code": "programming", "coded": "programming",
+    "coding": "programming", "codng": "programming", "code": "programming", "coded": "programming",
     "planetary": "planet", "planets": "planet", "stars": "star",
     "computers": "computer", "pcs": "computer", " maths": "math",
     "ai": "artificialintelligence", "ml": "machinelearning",
