@@ -37,12 +37,12 @@ class MeshValidationRequest(BaseModel):
 
 def starter_reply(message):
     q=message.strip().lower()
-    if re.search(r"\\b(hello|hi|hey|hiya)\\b",q): return "Hello! I'm Nexora-GPT. It's great to meet you. What would you like to talk about?"
+    if re.search(r"\b(hello|hi|hey|hiya)\\b",q): return "Hello! I'm Nexora-GPT. It's great to meet you. What would you like to talk about?"
     if "your name" in q or "who are you" in q: return "I'm Nexora-GPT, an independent AI project being built with its own model."
     if "how are you" in q: return "I'm doing well and ready to chat. How are you?"
     if "what can you do" in q: return "I can chat, explain basic concepts, help brainstorm, and answer questions covered by my starter knowledge."
     if "thank" in q: return "You're welcome! What else would you like to know?"
-    if re.search(r"\\b(bye|goodbye)\\b",q): return "Goodbye! Come back whenever you'd like to chat."
+    if re.search(r"\b(bye|goodbye)\\b",q): return "Goodbye! Come back whenever you'd like to chat."
     if "joke" in q: return "Why did the computer go to the doctor? It had a virus! Want to hear another?"
     if "2 plus 2" in q or "2+2" in q: return "2 plus 2 equals 4."
     if "capital of france" in q: return "The capital of France is Paris."
@@ -120,11 +120,11 @@ def knowledge_candidate(req:KnowledgeRequest):
 def chat(req:ChatRequest):
     if model is None:
         return {"answer":starter_reply(req.message),"model":"Nexora-GPT","mode":"starter"}
-    prompt=("User: "+req.message+"\\nNexora:").encode("utf-8")
+    prompt=("User: "+req.message+"\nNexora:").encode("utf-8")
     idx=torch.tensor([[256,*prompt]],device=device)
     with torch.no_grad(): out=model.generate(idx,req.max_new_tokens)
     generated=out[0,idx.shape[1]:].tolist()
-    answer=bytes(t for t in generated if 0<=t<=255).decode("utf-8",errors="replace").split("\\nUser:")[0].strip()
+    answer=bytes(t for t in generated if 0<=t<=255).decode("utf-8",errors="replace").split("\nUser:")[0].strip()
     return {"answer":answer or starter_reply(req.message),"model":"Nexora-GPT","mode":"trained"}
 
 @app.get("/")
