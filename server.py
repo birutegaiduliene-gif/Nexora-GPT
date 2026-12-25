@@ -1,16 +1,23 @@
 """Nexora-GPT API. Own model only; research and specialist tools are separate."""
-import os, re, torch
+import os, re
 from fastapi import FastAPI, HTTPException
-from fastapi.responses import FileResponse
+from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
-from model import NexoraGPT, NexoraConfig
 from nexora_tools.web_research import google_search, read_public_page
 from nexora_tools.code_lab import inspect_python
 from nexora_tools.mesh_engine import make_cube, validate_mesh
 from nexora_tools.knowledge_store import save_candidate
 
-app=FastAPI(title="Nexora-GPT",version="0.3.0")
-device="cuda" if torch.cuda.is_available() else "cpu"
+try:
+    import torch
+    from model import NexoraGPT, NexoraConfig
+except ImportError:
+    torch = None
+    NexoraGPT = NexoraConfig = None
+
+app=FastAPI(title="Nexora-GPT",version="0.4.0")
+app.add_middleware(CORSMiddleware,allow_origins=["*"],allow_methods=["*"],allow_headers=["*"])
+device="cuda" if torch is not None and torch.cuda.is_available() else "cpu"
 model=None
 checkpoint=os.getenv("NEXORA_CHECKPOINT","checkpoints/nexora.pt")
 
@@ -37,12 +44,12 @@ class MeshValidationRequest(BaseModel):
 
 def starter_reply(message):
     q=message.strip().lower()
-    if re.search(r"\b(hello|hi|hey|hiya)\\b",q): return "Hello! I'm Nexora-GPT. It's great to meet you. What would you like to talk about?"
+    if re.search(r"\b(hello|hi|hey|hiya)\b",q): return "Hello! I'm Nexora-GPT. It's great to meet you. What would you like to talk about?"
     if "your name" in q or "who are you" in q: return "I'm Nexora-GPT, an independent AI project being built with its own model."
     if "how are you" in q: return "I'm doing well and ready to chat. How are you?"
     if "what can you do" in q: return "I can chat, explain basic concepts, help brainstorm, and answer questions covered by my starter knowledge."
     if "thank" in q: return "You're welcome! What else would you like to know?"
-    if re.search(r"\b(bye|goodbye)\\b",q): return "Goodbye! Come back whenever you'd like to chat."
+    if re.search(r"\b(bye|goodbye)\b",q): return "Goodbye! Come back whenever you'd like to chat."
     if "joke" in q: return "Why did the computer go to the doctor? It had a virus! Want to hear another?"
     if "2 plus 2" in q or "2+2" in q: return "2 plus 2 equals 4."
     if "capital of france" in q: return "The capital of France is Paris."
@@ -64,10 +71,16 @@ def starter_reply(message):
 @app.on_event("startup")
 def load_model():
     global model
-    if not os.path.isfile(checkpoint): return
-    saved=torch.load(checkpoint,map_location=device,weights_only=False)
-    model=NexoraGPT(NexoraConfig(**saved["config"])).to(device)
-    model.load_state_dict(saved["model"]); model.eval()
+    if torch is None or NexoraGPT is None or not os.path.isfile(checkpoint): return
+    try:
+        saved=torch.load(checkpoint,map_location=device,weights_only=False)
+        model=NexoraGPT(NexoraConfig(**saved["config"])).to(device)
+        model.load_state_dict(saved["model"]); model.eval()
+    except Exception as exc:
+        print("Nexora checkpoint not loaded:",str(exc))
+
+@app.get("/healthz")
+def healthz(): return {"ok":True,"service":"Nexora-GPT"}
 
 @app.get("/api/status")
 def status():
@@ -79,19 +92,14 @@ def status():
 
 @app.post("/api/browse")
 def browse(req:BrowseRequest):
-    try:
-        results=google_search(req.query,req.limit)
-    except RuntimeError as exc:
-        raise HTTPException(status_code=503,detail=str(exc))
-    except Exception as exc:
-        raise HTTPException(status_code=502,detail="Google search failed: "+str(exc)[:300])
+    try: results=google_search(req.query,req.limit)
+    except RuntimeError as exc: raise HTTPException(status_code=503,detail=str(exc))
+    except Exception as exc: raise HTTPException(status_code=502,detail="Google search failed: "+str(exc)[:300])
     pages=[]
     if req.read_pages:
         for item in results[:3]:
-            try:
-                pages.append(read_public_page(item["url"]))
-            except Exception as exc:
-                pages.append({"title":item["title"],"url":item["url"],"error":str(exc)[:200],"text":item["snippet"]})
+            try: pages.append(read_public_page(item["url"]))
+            except Exception as exc: pages.append({"title":item["title"],"url":item["url"],"error":str(exc)[:200],"text":item["snippet"]})
     return {"query":req.query,"provider":"Google Programmable Search","results":results,"pages":pages,
             "note":"Research excerpts are not automatically treated as verified facts or model training data."}
 
@@ -99,33 +107,25 @@ def browse(req:BrowseRequest):
 def code_inspect(req:CodeRequest):
     try: return inspect_python(req.source)
     except ValueError as exc: raise HTTPException(status_code=400,detail=str(exc))
-
 @app.post("/api/mesh/cube")
-def mesh_cube(req:CubeRequest):
-    return make_cube(req.size)
-
+def mesh_cube(req:CubeRequest): return make_cube(req.size)
 @app.post("/api/mesh/validate")
 def mesh_validate(req:MeshValidationRequest):
     try: return validate_mesh(req.vertices,req.faces)
     except ValueError as exc: raise HTTPException(status_code=400,detail=str(exc))
-
 @app.post("/api/knowledge/candidate")
 def knowledge_candidate(req:KnowledgeRequest):
-    try:
-        return save_candidate(req.question,req.title,req.url,req.excerpt,req.consent)
+    try: return save_candidate(req.question,req.title,req.url,req.excerpt,req.consent)
     except PermissionError as exc: raise HTTPException(status_code=403,detail=str(exc))
     except ValueError as exc: raise HTTPException(status_code=400,detail=str(exc))
-
 @app.post("/api/chat")
 def chat(req:ChatRequest):
-    if model is None:
-        return {"answer":starter_reply(req.message),"model":"Nexora-GPT","mode":"starter"}
+    if model is None: return {"answer":starter_reply(req.message),"model":"Nexora-GPT","mode":"starter"}
     prompt=("User: "+req.message+"\nNexora:").encode("utf-8")
     idx=torch.tensor([[256,*prompt]],device=device)
     with torch.no_grad(): out=model.generate(idx,req.max_new_tokens)
     generated=out[0,idx.shape[1]:].tolist()
     answer=bytes(t for t in generated if 0<=t<=255).decode("utf-8",errors="replace").split("\nUser:")[0].strip()
     return {"answer":answer or starter_reply(req.message),"model":"Nexora-GPT","mode":"trained"}
-
 @app.get("/")
-def home(): return FileResponse("web/index.html")
+def home(): return {"service":"Nexora-GPT API","health":"/healthz","status":"/api/status"}
