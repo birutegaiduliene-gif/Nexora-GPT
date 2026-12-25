@@ -1,4 +1,4 @@
-name: Train Nexora-GPT starter model
+name: Train Nexora-GPT foundation model
 
 on:
   workflow_dispatch:
@@ -27,12 +27,14 @@ jobs:
           cache: pip
       - name: Install PyTorch
         run: python -m pip install --upgrade pip torch
+      - name: Combine original and expanded curriculum
+        run: cat data/starter_corpus.txt data/expanded_curriculum.txt > data/combined_training.txt
       - name: Train Nexora from random initialization
-        run: python train.py --data data/starter_corpus.txt --steps 200 --batch-size 4 --out checkpoints/nexora.pt
+        run: python train.py --data data/combined_training.txt --steps 1500 --batch-size 8 --out checkpoints/nexora.pt
       - name: Save trained checkpoint
         uses: actions/upload-artifact@v4
         with:
-          name: Nexora-GPT-Starter-Checkpoint
+          name: Nexora-GPT-Foundation-Checkpoint
           path: checkpoints/nexora.pt
           if-no-files-found: error
           retention-days: 30
